@@ -7,7 +7,7 @@
 # (Superior Software 1988). The language used by Repton Infinity was called
 # Reptol.
 #
-# Copyright (C) 2023-2026 Dominic Ford <https://dcford.org.uk/>
+# Copyright (C) 2023-2027 Dominic Ford <https://dcford.org.uk/>
 #
 # This code is free software; you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -32,7 +32,8 @@ https://www.reptonresourcepage.co.uk/Downloads/Items/DecodingRepton.pdf
 
 import argparse
 import logging
-import sys
+
+from archive_helpers.logging_config import configure_logging
 
 reptol_tokens = {
     0x80: "NAME",
@@ -125,16 +126,13 @@ def create_reptol_listing_from_file(filename: str) -> str:
 # Do it right away if we're run as a script
 if __name__ == "__main__":
     # Set up a logging object
-    logging.basicConfig(level=logging.INFO,
-                        stream=sys.stdout,
-                        format='[%(asctime)s] %(levelname)s:%(filename)s:%(message)s',
-                        datefmt='%d/%m/%Y %H:%M:%S')
+    configure_logging()
     logging.debug(__doc__.strip())
 
     # Read input parameters
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input',
-                        default="/mnt/ganymede4/dcf21/floppy_disks/elk_floppies_v4_unzipped/elk06/repinf/REPINFIN/eT/Rep3",
+                        default="/tmp/Rep3",
                         type=str,
                         dest="input",
                         help="The filename of the binary T or eT input file")
